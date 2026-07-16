@@ -57,7 +57,7 @@ Antes de escribir cualquier línea de código, el proyecto partió de la misma p
 | Herramienta | Propósito |
 |-------------|-----------|
 | **Python 3.13** | Lenguaje base para todo el análisis. |
-| **Pandas / NumPy** | Carga, limpieza, unión y feature engineering de datos a través de dos tablas grandes (más de 1M de filas). |
+| **Pandas** | Carga, limpieza, unión y feature engineering de datos a través de dos tablas grandes (más de 1M de filas). |
 | **Matplotlib / Seaborn** | Visualizaciones exploratorias y curvas de trade-off precision-recall. |
 | **Scikit-learn** | `train_test_split` con estratificación (crítico dado el desbalance severo), `LogisticRegression` y `RandomForestClassifier` como modelos comparados, `StandardScaler` para el baseline lineal, y métricas de evaluación (`classification_report`, `roc_auc_score`, `confusion_matrix`, `precision_recall_curve`). |
 | **imbalanced-learn (SMOTE)** | Para probar oversampling como estrategia alternativa a `class_weight='balanced'` en el manejo de la clase minoritaria del 1.69%. |
