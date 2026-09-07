@@ -1,4 +1,4 @@
-# 💳 Credit Risk Scoring — Predicción de Cliente Bueno/Malo
+# Credit Risk Scoring — Predicción de Cliente Bueno/Malo
 
 ![Python](https://img.shields.io/badge/Python-3.13-blue?logo=python&logoColor=white)
 ![Pandas](https://img.shields.io/badge/Pandas-2.x-150458?logo=pandas&logoColor=white)
@@ -8,13 +8,13 @@
 
 ---
 
-## 📌 Resumen
+## Resumen
 
 Este proyecto aborda un reto real de riesgo crediticio que enfrentan las instituciones financieras: predecir si un solicitante de tarjeta de crédito será un cliente **"bueno"** o **"malo"**, utilizando datos demográficos y de solicitud. A diferencia de tareas típicas de clasificación en Kaggle, **este dataset no proporciona una etiqueta objetivo predefinida** — tuvo que construirse a partir del historial de pagos crudo mediante un enfoque de **vintage analysis**, práctica estándar en la industria de riesgo crediticio.
 
 Este proyecto se desarrolló como parte de un portafolio personal de ciencia de datos, con el objetivo de demostrar habilidades de modelado de riesgo crediticio de principio a fin: planteamiento del problema de negocio, construcción de la etiqueta, análisis exploratorio, manejo de desbalance extremo de clases, comparación de modelos, e interpretación de resultados orientada a negocio.
 
-## 🗂️ Fuente de Datos
+## Fuente de Datos
 
 Dataset: [Credit Card Approval Prediction](https://www.kaggle.com/datasets/rikdifos/credit-card-approval-prediction) — Kaggle, usuario `rikdifos`.
 
@@ -25,9 +25,9 @@ El dataset consta de dos tablas unidas por el `ID` del cliente:
 | `application_record.csv` | Datos demográficos y socioeconómicos por cliente (438,557 filas): género, ingreso, educación, estado civil, tipo de vivienda, información laboral, etc. |
 | `credit_record.csv` | Historial de crédito mensual por cliente (1,048,575 filas): mes relativo a la extracción de datos, y estatus de pago (al día, días de atraso, pagado, sin préstamo ese mes). |
 
-> ⚠️ **Nota:** los archivos CSV originales no se incluyen en este repositorio (ver `.gitignore`) por su tamaño. Descárgalos directamente desde la [página del dataset en Kaggle](https://www.kaggle.com/datasets/rikdifos/credit-card-approval-prediction) y colócalos en la carpeta raíz del proyecto para reproducir el notebook.
+>  **Nota:** los archivos CSV originales no se incluyen en este repositorio (ver `.gitignore`) por su tamaño. Descárgalos directamente desde la [página del dataset en Kaggle](https://www.kaggle.com/datasets/rikdifos/credit-card-approval-prediction) y colócalos en la carpeta raíz del proyecto para reproducir el notebook.
 
-## 🎯 Problema de Negocio e Hipótesis Iniciales
+##  Problema de Negocio e Hipótesis Iniciales
 
 Antes de escribir cualquier línea de código, el proyecto partió de la misma pregunta que se haría un equipo real de riesgo crediticio:
 
@@ -38,7 +38,7 @@ Antes de escribir cualquier línea de código, el proyecto partió de la misma p
 - Las variables puramente demográficas (educación, estado civil, tipo de vivienda) podrían tener un poder predictivo secundario comparadas con variables financieras/laborales.
 - Dada la dificultad conocida de este dataset en la industria, el desbalance de clases sería probablemente severo, requiriendo estrategias específicas de manejo más allá de un simple train/test split.
 
-## ❓ Preguntas Clave Abordadas
+##  Preguntas Clave Abordadas
 
 | Pregunta | Respuesta |
 |----------|-----------|
@@ -63,7 +63,7 @@ Antes de escribir cualquier línea de código, el proyecto partió de la misma p
 | **imbalanced-learn (SMOTE)** | Para probar oversampling como estrategia alternativa a `class_weight='balanced'` en el manejo de la clase minoritaria del 1.69%. |
 | **Jupyter Notebook (VS Code)** | Desarrollo interactivo paso a paso, con razonamiento documentado en markdown en cada etapa. |
 
-## 🔍 Metodología
+##  Metodología
 
 1. **Overview Inicial de Datos** — estructura, tipos y revisión de nulos en ambas tablas.
 2. **Análisis Exploratorio** — unicidad de IDs, traslape entre tablas, distribución de `STATUS`, y el problema del valor centinela en `DAYS_EMPLOYED` (365243 = placeholder de desempleado/pensionado).
@@ -87,20 +87,20 @@ Antes de escribir cualquier línea de código, el proyecto partió de la misma p
 
 **Variables más predictivas:** Antigüedad laboral (`YEARS_EMPLOYED`), ingreso total (`AMT_INCOME_TOTAL`) y edad (`AGE`) — juntas representan la mayor parte del poder de decisión del modelo.
 
-## 💡 Conclusiones y Recomendaciones de Negocio
+##  Conclusiones y Recomendaciones de Negocio
 
 - **Random Forest con `class_weight='balanced'`** fue seleccionado como el modelo final, superando tanto al baseline lineal como al oversampling con SMOTE.
 - **Ningún threshold es universalmente "correcto"** — la elección entre un enfoque más conservador (menos falsos positivos, threshold ≈ 0.55) o uno más agresivo (mayor recall, threshold ≈ 0.35) debe estar dictada por el apetito de riesgo de la institución y el costo relativo de aprobar a un mal cliente vs. rechazar a uno bueno.
 - **Los datos puramente demográficos tienen un techo real y limitado** para este tipo de predicción. En un entorno de producción, incorporar datos externos de buró de crédito y variables macroeconómicas probablemente generaría una discriminación sustancialmente mejor.
 - Este proyecto resalta una lección central en el modelado aplicado de riesgo crediticio: **definir correctamente la etiqueta y entender las limitaciones de los datos es tan importante como la elección del algoritmo.**
 
-## ⚠️ Limitaciones
+##  Limitaciones
 
 - El dataset carece de un campo de fecha/timestamp, lo que requirió un enfoque basado en supuestos para el manejo de IDs duplicados.
 - Se identificaron y documentaron colisiones de ID entre clientes distintos, en vez de resolverlas silenciosamente.
 - El conjunto de variables está limitado a datos demográficos al momento de la solicitud — no se contó con historial externo de buró de crédito.
 
-## 🚀 Cómo Ejecutarlo
+##  Cómo Ejecutarlo
 
 ```bash
 # Clonar el repositorio
@@ -117,8 +117,8 @@ pip install pandas numpy matplotlib seaborn scikit-learn imbalanced-learn
 jupyter notebook credit_risk_scoring.ipynb
 ```
 
-## 👤 Autor
+##  Autor
 
-**Sergio Luis Castillo Mata** — Credit BI Engineer Jr. en Grupo Financiero Afirme, Actuario (FCFM-UANL), próximo estudiante de Maestría en Ciencia de Datos (FCFM-UANL).
+**Sergio Luis Castillo Mata** — Credit BI Engineer Jr. en Grupo Financiero Afirme, Actuario (FCFM-UANL), estudiante de Maestría en Ciencia de Datos (FCFM-UANL).
 
 [LinkedIn](https://www.linkedin.com/in/sergio-luis-castillo-mata-a92ba21bb/) · [GitHub](https://github.com/SergioCastillo-Codes)
